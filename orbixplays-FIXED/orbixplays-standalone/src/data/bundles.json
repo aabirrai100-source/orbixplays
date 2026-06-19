@@ -1,0 +1,44 @@
+[
+  {"id":"beginner","name":"ORBIX BEGINNER PACK","tag":"STARTER","hue":210,"blurb":"The essential launch pad — story-driven heavy hitters to kickstart your library.","count":18,
+   "groups":[
+     ["Action / Adventure",["Black Myth: Wukong","Cyberpunk 2077","Forza Horizon 5","Sekiro","Days Gone","Detroit: Become Human","Ghost of Tsushima","Hogwarts Legacy"]],
+     ["God of War",["God of War (2018)","God of War Ragnarök"]],
+     ["Resident Evil",["RE7: Biohazard","RE Village"]],
+     ["Spider-Man",["Remastered","Miles Morales","Spider-Man 2"]],
+     ["Uncharted",["Legacy of Thieves Collection"]],
+     ["The Last of Us",["Part I","Part II"]]
+   ]},
+  {"id":"ultimate","name":"ORBIX ULTIMATE PACK","tag":"BEST VALUE","hue":262,"blurb":"The whole vault. 100+ titles spanning every genre worth playing.","count":100,
+   "groups":[
+     ["Action / Adventure",["Alan Wake","Black Myth: Wukong","Control","Cyberpunk 2077","Days Gone","Detroit","DMC 5","Elden Ring","Ghost of Tsushima","Hogwarts Legacy","Inside","Limbo","Sekiro","Sleeping Dogs","Stray","Wuchang"]],
+     ["God of War",["God of War","Ragnarök"]],
+     ["Batman: Arkham",["Asylum","City","Knight"]],
+     ["Hitman",["Blood Money","Absolution","Sniper Challenge","World of Assassination"]],
+     ["Horror",["Choo-Choo Charles","Dying Light 1 & 2","Kamla","L4D 1 & 2","RE7","RE Village"]],
+     ["Spider-Man",["Remastered","Miles Morales","Spider-Man 2"]],
+     ["Racing",["American Truck Sim","Assetto Corsa","Euro Truck Sim 2","Forza Horizon 5"]],
+     ["Soulslike",["Nioh Complete","Elden Ring","Sekiro"]],
+     ["Fighting",["Injustice 2","MK 1","MK 11","Tekken 7","Tekken 8"]],
+     ["Mafia",["Definitive Edition 1","Definitive Edition 2","Definitive Edition 3","Mafia 2 Classic"]],
+     ["Tomb Raider",["2013","Rise","Shadow"]],
+     ["Witcher",["Enhanced","Witcher 2","Witcher 3"]],
+     ["Other Popular",["Chained Together","Getting Over It","Level Devil","Uncharted","TLOU Part I & II"]]
+   ]},
+  {"id":"supreme2026","name":"2026 SUPREME BUNDLE","tag":"NEW · 2026","hue":280,"blurb":"This year's biggest drops, packed into one elite tier.","count":5,
+   "groups":[
+     ["2026 Headliners",["Black Myth: Wukong","Mafia: The Old Country","Stellar Blade (Complete)","Resident Evil 9 (Deluxe)","Crimson Desert (Deluxe)"]]
+   ]},
+  {"id":"re-franchise","name":"RESIDENT EVIL BUNDLE","tag":"FRANCHISE","hue":0,"blurb":"Three decades of survival horror in one terrifying pack.","count":8,
+   "groups":[
+     ["Resident Evil",["RE2 (Remake)","RE3 (Remake)","RE4 (Remake)","RE5","RE6","RE7","RE Village","RE9 Deluxe"]]
+   ]},
+  {"id":"ac-franchise","name":"ASSASSIN'S CREED BUNDLE","tag":"FRANCHISE","hue":175,"blurb":"The full Animus — every era of the Brotherhood.","count":16,
+   "groups":[
+     ["Assassin's Creed",["Shadows (Premium)","Valhalla (Complete)","Mirage (Master Assassin)","Odyssey (Ultimate)","Origins (Gold)","Black Flag (Gold)","Syndicate (Gold)","Unity","Brotherhood","Revelations","Liberation","Freedom Cry","Rogue (Deluxe)","AC I","AC II","AC III Remastered"]]
+   ]},
+  {"id":"basic-budget","name":"BASIC GOOD TO GO","tag":"LOW BUDGET","hue":140,"blurb":"Cinematic must-plays at the friendliest price point.","count":4,
+   "groups":[
+     ["The Last of Us",["Part I (Deluxe)","Part II (Remastered/Deluxe)"]],
+     ["God of War",["GOW (2018)","Ragnarök (Deluxe + Valhalla DLC)"]]
+   ]}
+]
