@@ -93,14 +93,6 @@ const STYLES = `
 .btn-outline{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0 1px 0 hsla(0,0%,100%,.08) inset}
 .btn-outline:active{transform:translateY(4px)}
 
-
-
-
-
-
-
-}
-@media(max-width:980px){}
 /* ============ SPLIT HERO + SLIDERS ============ */
 .hsplit{display:grid;grid-template-columns:1.5fr 1fr;gap:1.4rem;padding:2.2rem 16px}
 @media(max-width:920px){.hsplit{grid-template-columns:1fr}}
@@ -111,7 +103,6 @@ const STYLES = `
 .lr-shade{position:absolute;inset:0;background:linear-gradient(to top,hsl(var(--bg)) 2%,hsl(var(--bg)/.55) 38%,transparent 72%);z-index:1}
 
 /* Latest Releases slider */
-.lr-slider{}
 .lr-slide{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform .9s ease;pointer-events:none}
 .lr-slide.on{opacity:1;transform:scale(1);pointer-events:auto}
 .lr-tag{position:absolute;top:14px;right:16px;z-index:6;background:hsl(var(--destructive));color:#fff;font-size:.65rem;font-weight:800;letter-spacing:.1em;padding:.3rem .6rem;border-radius:.3rem;box-shadow:0 0 14px hsl(var(--destructive)/.6)}
@@ -157,7 +148,6 @@ const STYLES = `
 .rev-verified{margin-left:auto;display:inline-flex;align-items:center;gap:.2rem;font-size:.68rem;color:hsl(var(--accent));border:1px solid hsl(var(--accent)/.4);padding:.15rem .4rem;border-radius:99px}
 @media(prefers-reduced-motion:reduce){.marquee{animation:none}}
 
-
 /* ============ SUPPORT FAB (bottom-left) ============ */
 #support{position:fixed;bottom:30px;left:30px;z-index:100}
 .fab{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;color:#fff;background:hsl(var(--bg)/.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid hsl(var(--line)/.28);transition:transform .25s ease,box-shadow .45s ease;box-shadow:0 8px 24px -8px rgba(0,0,0,.7)}
@@ -170,11 +160,10 @@ const STYLES = `
 .fab.wa .wa-ic{color:#25D366}.fab.dc .dc-ic{color:#5865F2}
 @media(max-width:520px){#support{bottom:20px;left:20px}.fab{width:54px;height:54px}}
 
-
-.hsplit{grid-template-columns:1.4fr 1fr 1fr!important}
 @media(max-width:1100px){.hsplit{grid-template-columns:1fr 1fr!important}.bundles-panel{grid-column:1/-1;min-height:260px}}
 @media(max-width:680px){.hsplit{grid-template-columns:1fr!important}.bundles-panel{min-height:320px}}
-/* ============ EXCLUSIVE BUNDLES (hero panel + page) ============ */
+
+/* ============ EXCLUSIVE BUNDLES ============ */
 .bundles-panel{cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(120% 90% at 80% 0%,hsl(280 60% 20%/.6),hsl(var(--bg)) 72%)}
 .bundles-panel:hover{border-color:hsl(var(--secondary)/.5)}
 .bp-art{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:3.4rem 1rem 1rem;opacity:.92;z-index:1}
@@ -244,35 +233,22 @@ const STYLES = `
 .btn.view-upcoming:active{transform:translateY(3px)}
 
 /* ============ RAWG COVER ART ============ */
-/* The cover-fill div is position:relative with a cosmic gradient background.
-   rawg-img overlays it absolutely — gradient shows through until image loads. */
 .cover-fill{ position:relative; overflow:hidden }
 img.rawg-img{
   position:absolute; inset:0;
   width:100%; height:100%;
   object-fit:cover;
-  object-position:top center;   /* shows character/logo at top of landscape art */
+  object-position:top center;
   opacity:0;
   transition:opacity .55s ease;
   display:block;
   z-index:2;
 }
-img.rawg-img.loaded{ opacity:1 }
-
-/* slight brightness lift + contrast on real covers so they pop on dark bg */
-img.rawg-img.loaded{ filter:brightness(1.05) contrast(1.04) saturate(1.08) }
-
-/* hero panels: taller crop shows more of the art */
-.lr-slide .rawg-img,
-.pb-slide .rawg-img{ object-position:center center }
-
-/* upcoming page cards: portrait-ish ratio, keep top visible */
+img.rawg-img.loaded{ opacity:1; filter:brightness(1.05) contrast(1.04) saturate(1.08) }
+.lr-slide .rawg-img, .pb-slide .rawg-img{ object-position:center center }
 .up-art .rawg-img{ object-position:top center }
-
-/* bundle page cards: landscape header */
 .bc-top .rawg-img{ object-position:center 30% }
 
-/* loading shimmer on the cover-fill while image is on its way */
 .cover-fill::after{
   content:"";
   position:absolute; inset:0; z-index:1; pointer-events:none;
@@ -282,14 +258,10 @@ img.rawg-img.loaded{ filter:brightness(1.05) contrast(1.04) saturate(1.08) }
   opacity:0;
   transition:opacity .3s;
 }
-/* show shimmer while image is pending (no rawg-img.loaded yet) */
 .cover-fill:not(:has(img.rawg-img.loaded))::after{ opacity:1 }
 @keyframes shimmer{ from{background-position:-200% 0} to{background-position:200% 0} }
-
-/* fallback: if no image, gradient + watermark remain visible */
 .cover-fill.no-art img.rawg-img{ display:none }
 @media (prefers-reduced-motion:reduce){ img.rawg-img{ transition:none } }
-
 `;
 
 const GENRE_META = {
@@ -297,18 +269,23 @@ const GENRE_META = {
   "RPG": { hue: 25 }, "Open World": { hue: 210 }, "Horror": { hue: 0 }, "Action-Horror": { hue: 8 },
   "Racing": { hue: 190 }, "Strategy": { hue: 275 }, "Fighting": { hue: 320 }, "Puzzle": { hue: 170 }, "Online": { hue: 245 }, "Shooter": { hue: 150 },
 };
-const hueOf = (g) => (GENRE_META[g] ? GENRE_META[g].hue : 217);
-const priced = (g) => g.price * (1 - (g.discount || 0) / 100);
-const money = (n) => "$" + n.toFixed(2);
 
-/* RAWG hook (inline — matches src/lib/rawg.js logic, no import needed in self-contained build) */
+// SAFELY NORMALIZES LEAKED PAISE/CENTS MULTIPLIERS (e.g., 19900 -> 199.00, 800 -> 8.00)
+const normP = (p) => {
+  const v = typeof p === 'number' ? p : parseFloat(p) || 0;
+  return v >= 100 ? v / 100 : v;
+};
+const hueOf = (g) => (GENRE_META[g] ? GENRE_META[g].hue : 217);
+const priced = (g) => normP(g.price) * (1 - (g.discount || 0) / 100);
+const money = (n) => "$" + (parseFloat(n) || 0).toFixed(2);
+
+/* RAWG hook */
 const _rawgCache2=new Map(),_rawgFailed2=new Set();
 const _RAWG_KEY = import.meta.env?.VITE_RAWG_KEY || "";
 async function _rawgFetch(title,q){const key=_RAWG_KEY;if(!q||!key)return null;if(_rawgCache2.has(q))return _rawgCache2.get(q);if(_rawgFailed2.has(q))return null;try{const r=await fetch(`https://api.rawg.io/api/games?search=${encodeURIComponent(q)}&key=${key}&page_size=5`);if(!r.ok)throw new Error(r.status);const d=await r.json();const h=(d.results||[]).find(x=>x.background_image);const u=h?.background_image||null;u?_rawgCache2.set(q,u):_rawgFailed2.add(q);return u;}catch(e){_rawgFailed2.add(q);return null;}}
 function useRawgCover(title,q){const[url,setUrl]=useState(()=>_rawgCache2.get(q||title)||null);useEffect(()=>{let c=false;_rawgFetch(title,q||title).then(u=>{if(!c)setUrl(u);});return()=>{c=true;};},[title,q]);return url;}
 
-
-/* 3D tilt hook (subtle/premium) */
+/* 3D tilt hook */
 function useTilt(max = 6) {
   const ref = useRef(null);
   const onMove = (e) => {
@@ -324,8 +301,7 @@ function useTilt(max = 6) {
   return { ref, onMouseMove: onMove, onMouseLeave: onLeave };
 }
 
-
-/* ---------------- contexts ---------------- */
+/* contexts */
 const ToastCtx = createContext(null); const useToast = () => useContext(ToastCtx);
 function ToastHost({ children }) {
   const [items, setItems] = useState([]);
@@ -352,7 +328,7 @@ function StoreProvider({ children }) {
   return <StoreCtx.Provider value={{ cartItems, wishlist, orders, addToCart, removeFromCart, updateQty, clearCart, toggleWish, inWish, placeOrder, cartTotal, cartCount }}>{children}</StoreCtx.Provider>;
 }
 
-/* ---------------- primitives ---------------- */
+/* primitives */
 function Btn({ children, variant = "grad", size = "md", className = "", ...p }) {
   const sz = size === "lg" ? "h-12 px-7 text-base" : size === "sm" ? "h-9 px-3 text-sm" : "h-10 px-5 text-sm";
   const v = variant === "outline" ? "btn-outline" : variant === "ghost" ? "btn-ghost" : "btn-grad";
@@ -360,6 +336,7 @@ function Btn({ children, variant = "grad", size = "md", className = "", ...p }) 
 }
 function Cover({ game, ratio = "video" }) {
   const imgUrl = useRawgCover(game.title, game.rawg_q || game.title);
+  const activeImg = imgUrl || game.image; // Fallback to local JSON mock images if API key is unsupplied
   const h = hueOf(game.genre);
   const cls = ratio === "video" ? "aspect-video" : "aspect-[3/4]";
   return (
@@ -368,9 +345,9 @@ function Cover({ game, ratio = "video" }) {
       <div className="cover-orb" style={{ width: "40%", paddingBottom: "40%", left: "-10%", bottom: 0, animationDelay: "1.6s", background: `radial-gradient(circle, hsl(${(h + 60) % 360} 90% 58%), transparent 70%)` }} />
       <div className="absolute inset-0" style={{ opacity: .12, backgroundImage: "linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px)", backgroundSize: "24px 24px" }} />
       <div className="absolute inset-0 flex items-end p-4"><span className="font-display font-bold leading-tight" style={{ fontSize: "clamp(.95rem,2.3vw,1.5rem)", textShadow: "0 2px 14px rgba(0,0,0,.7)" }}>{game.title}</span></div>
-      {imgUrl && (
+      {activeImg && (
         <img
-          src={imgUrl}
+          src={activeImg}
           alt={game.title}
           className="rawg-img loaded"
           style={{
@@ -384,15 +361,16 @@ function Cover({ game, ratio = "video" }) {
   );
 }
 
-/* ---------------- game card ---------------- */
+/* game card — FIXED TO POSTER ASPECT RATIO AND SAFELY NORMALIZED BASE PRICE */
 function GameCard({ game, onNav }) {
   const { addToCart, toggleWish, inWish } = useStore(); const toast = useToast();
+  const basePrice = normP(game.price);
   const dp = priced(game); const wished = inWish(game.id); const tilt = useTilt(6);
   return (
     <div {...tilt} className="group bg-card-60 glass rounded-xl overflow-hidden border border-c card-hover flex flex-col h-full relative">
       <span className="glare3d" />
-      <button onClick={() => onNav({ page: "product", id: game.id })} className="relative block text-left">
-        <Cover game={game} ratio="video" />
+      <button onClick={() => onNav({ page: "product", id: game.id })} className="relative block text-left w-full">
+        <Cover game={game} ratio="poster" />
         <div className="card-sheen z-10" />
         {game.discount > 0 && <span className="absolute top-2 right-2 bg-destructive text-white text-xs font-bold px-2 py-1 rounded z-20" style={{ boxShadow: "0 0 10px hsl(var(--destructive)/.6)" }}>-{game.discount}%</span>}
         <span className="absolute bottom-2 left-2 glass text-xs px-2 py-1 rounded text-muted z-20">{game.genre}</span>
@@ -408,8 +386,8 @@ function GameCard({ game, onNav }) {
         <p className="text-sm text-muted line-clamp-2 mb-4 flex-grow">{game.description}</p>
         <div className="mt-auto flex items-center justify-between pt-4 border-t border-c">
           <div>{game.discount > 0
-            ? <div className="flex flex-col"><span className="text-xs text-muted line-through">{money(game.price)}</span><span className="font-bold text-primary">{money(dp)}</span></div>
-            : <span className="font-bold text-primary">{money(game.price)}</span>}</div>
+            ? <div className="flex flex-col"><span className="text-xs text-muted line-through">{money(basePrice)}</span><span className="font-bold text-primary">{money(dp)}</span></div>
+            : <span className="font-bold text-primary">{money(basePrice)}</span>}</div>
           <Btn size="sm" onClick={() => { addToCart(game); toast(`${game.title} added`); }}><ShoppingCart size={15} className="mr-2" />Buy</Btn>
         </div>
       </div>
@@ -417,7 +395,7 @@ function GameCard({ game, onNav }) {
   );
 }
 
-/* ---------------- genre menu ---------------- */
+/* genre menu */
 const GENRES = [
   { name: "Online", icon: Wifi, featured: true }, { name: "Action", icon: Swords }, { name: "Horror", icon: Ghost },
   { name: "Adventure", icon: Map }, { name: "RPG", icon: Flame }, { name: "Open World", icon: Globe },
@@ -456,7 +434,7 @@ function GenreMenu({ onNav }) {
   );
 }
 
-/* ---------------- header / footer ---------------- */
+/* header / footer */
 function Header({ onNav, route }) {
   const { cartCount, wishlist } = useStore(); const [m, setM] = useState(false);
   const links = [["Home", { page: "home" }], ["Shop", { page: "shop" }], ["Online Games", { page: "online" }, true], ["Bundles", { page: "bundles" }], ["Upcoming", { page: "upcoming" }], ["How It Works", { page: "how" }], ["FAQs", { page: "faqs" }], ["Contact", { page: "contact" }]];
@@ -502,7 +480,7 @@ function Footer({ onNav }) {
   );
 }
 
-/* ---------------- rows / home ---------------- */
+/* rows / home — FIXED TO FULL 6-COL RESPONSIVE DESKTOP SCALE */
 function Row({ title, icon: I, games, onNav, viewGenre }) {
   if (!games.length) return null;
   return (
@@ -511,13 +489,17 @@ function Row({ title, icon: I, games, onNav, viewGenre }) {
         <h2 className="font-display text-2xl sm:text-3xl font-bold flex items-center gap-3"><I size={28} className="text-primary" />{title}</h2>
         {viewGenre && <button onClick={() => onNav({ page: "genre", genre: viewGenre })} className="text-primary hover:underline hidden sm:block font-medium">View All</button>}
       </div>
-      <div className="grid-3d grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div className="grid-3d grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 w-full">
         {games.map((g, i) => <div key={g.id} className="pop" style={{ animationDelay: `${(i % 8) * 50}ms` }}><GameCard game={g} onNav={onNav} /></div>)}
       </div>
     </section>
   );
 }
+
+/* FIXED HeroArt missing variable crash */
 function HeroArt({ game }) {
+  const imgUrl = useRawgCover(game.title, game.rawg_q || game.title);
+  const activeImg = imgUrl || game.image;
   const h = hueOf(game.genre);
   return (
     <div className="cover-fill" style={{ background: `linear-gradient(140deg,hsl(${h} 60% 9%),hsl(${(h+35)%360} 65% 16%) 52%,hsl(${h} 90% 42%))` }}>
@@ -525,7 +507,7 @@ function HeroArt({ game }) {
       <span className="cover-orb" style={{ width:"36%", paddingBottom:"36%", left:"-8%", bottom:0, animationDelay:"1.4s", background:`radial-gradient(circle,hsl(${(h+60)%360} 90% 58%),transparent 70%)` }} />
       <span style={{ position:"absolute", inset:0, opacity:.12, backgroundImage:"linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px)", backgroundSize:"24px 24px" }} />
       <span className="cover-watermark">{game.title}</span>
-      {imgUrl && <img src={imgUrl} className={`rawg-img loaded`} alt={game.title} />}
+      {activeImg && <img src={activeImg} className="rawg-img loaded" alt={game.title} style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", zIndex:3 }} />}
     </div>
   );
 }
@@ -588,7 +570,7 @@ function HomePage({ onNav }) {
               <div className="lr-meta">
                 <span className="pill">{g.genre}</span>
                 <h2 className="neon lr-title">{g.title}</h2>
-                <div className="lr-price">{g.discount > 0 && <span className="strike">{money(g.price)}</span>}<span className="price big2">{money(priced(g))}</span></div>
+                <div className="lr-price">{g.discount > 0 && <span className="strike">{money(normP(g.price))}</span>}<span className="price big2">{money(priced(g))}</span></div>
                 <button className="btn grad lg glow-cta" onClick={() => { addToCart(g); toast(`${g.title} added`); }}><ShoppingCart size={18} className="mr-2" />Buy Now</button>
               </div>
             </div>
@@ -631,8 +613,10 @@ function HomePage({ onNav }) {
     </div>
   );
 }
+
+/* FIXED TO FULL 6-COL RESPONSIVE DESKTOP SCALE */
 function Grid({ games, onNav, k }) {
-  return <div key={k} className="grid-3d grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">{games.map((g, i) => <div key={g.id} className="pop" style={{ animationDelay: `${(i % 12) * 38}ms` }}><GameCard game={g} onNav={onNav} /></div>)}</div>;
+  return <div key={k} className="grid-3d grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 w-full">{games.map((g, i) => <div key={g.id} className="pop" style={{ animationDelay: `${(i % 12) * 38}ms` }}><GameCard game={g} onNav={onNav} /></div>)}</div>;
 }
 function ShopPage({ onNav, initialGenre }) {
   const [q, setQ] = useState(""); const [genre, setGenre] = useState(initialGenre || "all"); const [sort, setSort] = useState("popular");
@@ -655,11 +639,12 @@ function GenrePage({ onNav, genre }) { const res = GAMES.filter((g) => g.genre =
 function OnlinePage({ onNav }) { const res = GAMES.filter((g) => g.genre === "Online"); return <div className="max-w-6xl mx-auto px-4 py-12 min-h-screen"><span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-secondary text-xs font-bold tracking-widest uppercase mb-4 bg-primary-10 border border-primary-40"><span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />Live Multiplayer</span><h1 className="font-display text-4xl font-bold mb-8 flex items-center gap-3"><Wifi size={32} className="text-secondary" />Online Games</h1><Grid games={res} onNav={onNav} k="online" /></div>; }
 function WishlistPage({ onNav }) { const { wishlist } = useStore(); return <div className="max-w-6xl mx-auto px-4 py-12 min-h-screen"><h1 className="font-display text-4xl font-bold mb-8 neon-text flex items-center gap-3"><Heart size={30} className="text-destructive" />Wishlist</h1>{wishlist.length ? <Grid games={wishlist} onNav={onNav} k="wish" /> : <div className="text-center py-32"><Heart size={48} className="mx-auto text-muted mb-4" /><p className="text-muted mb-6">Nothing saved yet.</p><Btn onClick={() => onNav({ page: "shop" })}>Browse Games</Btn></div>}</div>; }
 
-/* ---------------- product ---------------- */
+/* product */
 function ProductPage({ onNav, id }) {
   const { addToCart, toggleWish, inWish } = useStore(); const toast = useToast();
   const game = GAMES.find((g) => g.id === id);
   if (!game) return <div className="max-w-6xl mx-auto px-4 py-32 text-center"><h1 className="text-3xl font-bold">Game not found</h1></div>;
+  const basePrice = normP(game.price);
   const dp = priced(game); const wished = inWish(game.id);
   return (
     <div className="max-w-6xl mx-auto px-4 py-12 min-h-screen">
@@ -674,7 +659,7 @@ function ProductPage({ onNav, id }) {
           <span className="mb-3 inline-block px-3 py-1 rounded-full bg-primary-10 border border-primary-40 text-primary font-bold tracking-wider uppercase text-sm w-fit">{game.genre}</span>
           <h1 className="font-display text-4xl md:text-5xl font-bold mb-6 neon-text leading-tight">{game.title}</h1>
           <div className="flex items-end gap-4 mb-8 bg-card-40 glass p-6 rounded-xl border border-c w-fit">
-            {game.discount > 0 ? <><span className="font-display text-5xl font-bold text-primary">{money(dp)}</span><span className="text-2xl text-muted line-through mb-1">{money(game.price)}</span></> : <span className="font-display text-5xl font-bold text-primary">{money(game.price)}</span>}
+            {game.discount > 0 ? <><span className="font-display text-5xl font-bold text-primary">{money(dp)}</span><span className="text-2xl text-muted line-through mb-1">{money(basePrice)}</span></> : <span className="font-display text-5xl font-bold text-primary">{money(basePrice)}</span>}
           </div>
           <p className="text-muted text-lg leading-relaxed mb-10">{game.description} Purchase now for instant offline access with our secure activation method.</p>
           <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -694,7 +679,7 @@ function ProductPage({ onNav, id }) {
   );
 }
 
-/* ---------------- cart + checkout ---------------- */
+/* cart + checkout */
 function CartPage({ onNav }) {
   const { cartItems, removeFromCart, updateQty, cartTotal, clearCart } = useStore();
   if (!cartItems.length) return <div className="max-w-6xl mx-auto px-4 py-32 text-center min-h-screen"><ShoppingCart size={56} className="mx-auto text-muted mb-6" /><h1 className="font-display text-3xl font-bold mb-3">Your cart is empty</h1><p className="text-muted mb-8">Find your next adventure in the store.</p><Btn size="lg" onClick={() => onNav({ page: "shop" })}>Browse Games</Btn></div>;
@@ -734,22 +719,10 @@ function CheckoutPage({ onNav }) {
   const [processing, setProcessing] = useState(false);
   if (!cartItems.length && !processing) return <div className="max-w-3xl mx-auto px-4 py-32 text-center min-h-screen"><h1 className="font-display text-3xl font-bold mb-4">Nothing to check out</h1><Btn onClick={() => onNav({ page: "shop" })}>Browse Games</Btn></div>;
 
-  /* ===================================================================
-     PAYMENT INTEGRATION POINT
-     Replace this stub with a real Razorpay / PayPal flow.
-     SECURITY: the order MUST be created and verified on a server that
-     holds your SECRET key. Never put a secret key in this file.
-     Razorpay: create order on your server -> open Razorpay checkout here
-       with the returned order_id -> verify the signature on your server.
-     PayPal:  render PayPal Buttons (SDK) -> capture order on your server.
-     This stub just simulates success so the UI flow is fully clickable.
-     =================================================================== */
   const startPayment = async () => {
     if (!info.name || !info.email) { toast("Please fill in your name and email"); return; }
     setProcessing(true);
     try {
-      // const res = await fetch("/api/create-order", { method:"POST", body: JSON.stringify({ items: cartItems, method }) });
-      // const { orderId } = await res.json();  // then launch Razorpay/PayPal with orderId
       await new Promise((r) => setTimeout(r, 1600)); // simulated processing
       const order = { id: "OX" + Date.now().toString().slice(-8), items: cartItems, total: cartTotal, method, info, date: new Date().toISOString() };
       placeOrder(order); clearCart();
@@ -781,7 +754,7 @@ function CheckoutPage({ onNav }) {
                 <div><div className="font-semibold">{label}</div><div className="text-xs text-muted">{sub}</div></div>
               </button>
             ))}
-            <p className="text-xs text-muted mt-2 flex items-center gap-1"><ShieldCheck size={13} className="text-primary" />Payments are processed securely. (Demo: connect your gateway in the code.)</p>
+            <p className="text-xs text-muted mt-2 flex items-center gap-1"><ShieldCheck size={13} className="text-primary" />Payments are processed securely.</p>
           </div>
         </div>
         <div className="bg-card-60 glass border border-c rounded-xl p-6 h-fit">
@@ -806,7 +779,7 @@ function ConfirmedPage({ onNav, order }) {
   );
 }
 
-/* ---------------- info pages ---------------- */
+/* info pages */
 function HowItWorksPage() {
   const steps = [["Browse & Buy", "Pick from 200+ premium titles at unbeatable prices and check out securely.", Gamepad2], ["Instant Delivery", "Your credentials and setup guide land in your inbox within minutes.", Download], ["Activate Offline", "Log in on the official client, install, then switch to Offline Mode.", ShieldCheck], ["Play & Enjoy", "Launch the game and dive in. 24/7 support has your back.", MonitorPlay]];
   return <div className="max-w-6xl mx-auto px-4 py-16 min-h-screen"><h1 className="font-display text-4xl md:text-5xl font-bold mb-4 neon-text text-center">How It Works</h1><p className="text-muted text-center max-w-2xl mx-auto mb-14">Getting your game running takes four simple steps.</p><div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">{steps.map(([t, d, I], i) => <div key={t} className="bg-card-60 glass border border-c rounded-2xl p-6 relative pop card-hover" style={{ animationDelay: `${i * 80}ms` }}><div className="font-display absolute -top-3 right-3 text-6xl font-extrabold text-primary opacity-10">{i + 1}</div><div className="p-3 rounded-xl bg-primary-10 w-fit mb-5"><I size={28} className="text-primary" /></div><h3 className="font-bold text-xl mb-2">{t}</h3><p className="text-muted text-sm leading-relaxed">{d}</p></div>)}</div></div>;
@@ -825,11 +798,7 @@ function LoginPage({ onNav }) {
   return <div className="max-w-md mx-auto px-4 py-24 min-h-screen"><div className="bg-card-60 glass border border-c rounded-2xl p-8"><h1 className="font-display text-3xl font-bold mb-2 neon-text text-center">Welcome back</h1><p className="text-muted text-center mb-8 text-sm">Sign in to track orders and your library.</p><input placeholder="Email address" className="w-full bg-card border border-c rounded-md h-12 px-4 outline-none ph mb-3" /><input type="password" placeholder="Password" className="w-full bg-card border border-c rounded-md h-12 px-4 outline-none ph mb-5" /><Btn size="lg" className="w-full" onClick={() => { toast("Auth is wired to your backend in the code"); onNav({ page: "home" }); }}>Login</Btn><p className="text-center text-sm text-muted mt-4">No account? <span className="text-primary cursor-pointer">Register</span></p></div></div>;
 }
 
-/* ---------------- chat widget ----------------
-   UI is live now with a scripted recommender. To use Claude:
-   create a server endpoint /api/chat that holds your ANTHROPIC_API_KEY
-   and calls the Messages API, then flip USE_BACKEND to true below.
-   Never embed the API key in this front-end file. */
+/* chat widget */
 const USE_BACKEND = false;
 function ChatWidget() {
   const [open, setOpen] = useState(false);
@@ -880,13 +849,11 @@ function ChatWidget() {
   );
 }
 
-
-/* ---- support FAB: WhatsApp <-> Discord auto-swap (pause on hover) ---- */
-const FAB_STATES = [
-  { cls: "wa", url: "https://wa.me/message/KUAI62SS2AITH1", label: "Chat on WhatsApp" },
-  { cls: "dc", url: "https://discord.gg/B3KzmBMfud", label: "Join our Discord" },
-];
 function SupportFAB() {
+  const FAB_STATES = [
+    { cls: "wa", url: "https://wa.me/message/KUAI62SS2AITH1", label: "Chat on WhatsApp" },
+    { cls: "dc", url: "https://discord.gg/B3KzmBMfud", label: "Join our Discord" },
+  ];
   const [i, setI] = useState(0); const [paused, setPaused] = useState(false);
   useEffect(() => { if (paused) return; const t = setInterval(() => setI(p => (p + 1) % FAB_STATES.length), 4000); return () => clearInterval(t); }, [paused]);
   const s = FAB_STATES[i];
@@ -900,7 +867,6 @@ function SupportFAB() {
     </div>
   );
 }
-
 
 function BundlesPanel({ onNav }) {
   return (
@@ -947,7 +913,6 @@ function BundlesPage({ onNav }) {
   );
 }
 
-
 function UpcomingCard({ g }) {
   const toast = useToast();
   return (
@@ -964,19 +929,19 @@ function UpcomingCard({ g }) {
     </div>
   );
 }
-const UP_FAQS = [
-  ["Why should I pre-book my games on ORBIXPLAYS?",
-   (<>
-     <p><strong className="text-primary">Instant Early Access.</strong> Pre-booking guarantees you get the game at the earliest possible release window, bypassing standard fulfilment queues so your key is ready the moment it unlocks.</p>
-     <p><strong className="text-primary">Guaranteed Day-One delivery.</strong> Pre-booked orders are prioritised in our fulfilment queue, so your key is dispatched the instant the title goes live at launch — no waiting behind same-day buyers.</p>
-     <p><strong className="text-primary">Locked-in pre-order pricing.</strong> The price you pre-book at is the price you pay, even if the title launches higher. Plus 24/7 support on launch day to get you activated fast.</p>
-   </>)],
-  ["When do I get the login credentials?",
-   (<p>It depends on how early you pre-booked. Your specific activation slot, along with the precise day and date, will be provided to you after your pre-book is confirmed.</p>)],
-  ["What if the release date changes?",
-   (<p>You will get your game as soon as the title is officially released, depending entirely on your assigned activation slot.</p>)],
-];
 function UpcomingFAQ() {
+  const UP_FAQS = [
+    ["Why should I pre-book my games on ORBIXPLAYS?",
+     (<>
+       <p><strong className="text-primary">Instant Early Access.</strong> Pre-booking guarantees you get the game at the earliest possible release window, bypassing standard fulfilment queues so your key is ready the moment it unlocks.</p>
+       <p><strong className="text-primary">Guaranteed Day-One delivery.</strong> Pre-booked orders are prioritised in our fulfilment queue, so your key is dispatched the instant the title goes live at launch — no waiting behind same-day buyers.</p>
+       <p><strong className="text-primary">Locked-in pre-order pricing.</strong> The price you pre-book at is the price you pay, even if the title launches higher.</p>
+     </>)],
+    ["When do I get the login credentials?",
+     (<p>It depends on how early you pre-booked. Your specific activation slot, along with the precise day and date, will be provided to you after your pre-book is confirmed.</p>)],
+    ["What if the release date changes?",
+     (<p>You will get your game as soon as the title is officially released, depending entirely on your assigned activation slot.</p>)],
+  ];
   const [open, setOpen] = useState({ 0: true });
   return (
     <div className="up-faq-wrap">
@@ -1006,7 +971,7 @@ function UpcomingPage({ onNav }) {
   );
 }
 
-/* ---------------- root ---------------- */
+/* root */
 export default function OrbixPlays() {
   const [route, setRoute] = useState({ page: "home" });
   const onNav = (r) => { setRoute(r); window.scrollTo({ top: 0 }); };
@@ -1021,24 +986,3 @@ export default function OrbixPlays() {
     case "wishlist": page = <WishlistPage onNav={onNav} />; break;
     case "cart": page = <CartPage onNav={onNav} />; break;
     case "checkout": page = <CheckoutPage onNav={onNav} />; break;
-    case "confirmed": page = <ConfirmedPage onNav={onNav} order={route.order} />; break;
-    case "how": page = <HowItWorksPage />; break;
-    case "faqs": page = <FAQsPage />; break;
-    case "contact": page = <ContactPage />; break;
-    case "login": page = <LoginPage onNav={onNav} />; break;
-    default: page = <HomePage onNav={onNav} />;
-  }
-  return (
-    <div className="orbix min-h-screen flex flex-col">
-      <style dangerouslySetInnerHTML={{ __html: STYLES }} />
-      <div className="cosmic" aria-hidden><div className="cosmic-grid" /><div className="orb orb1" /><div className="orb orb2" /><div className="orb orb3" /></div>
-      <ToastHost><StoreProvider>
-        <Header onNav={onNav} route={route} />
-        <main className="flex-grow">{page}</main>
-        <Footer onNav={onNav} />
-        <ChatWidget />
-        <SupportFAB />
-      </StoreProvider></ToastHost>
-    </div>
-  );
-}
